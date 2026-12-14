@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「FXをやる資格」認定講座 修了試験</title>
+  <style>
+    :root {
+      --navy: #13294b;
+      --navy-dark: #0d1d36;
+      --navy-light: #eef3f9;
+      --gold: #b08432;
+      --gold-dark: #8c6620;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --ng-bg: #fef2f2;
+      --ng-border: #ef4444;
+      --ng-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 24px 16px;
+      border-bottom: 4px solid var(--gold);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: #dbe6f5;
+    }
+
+    main {
+      max-width: 840px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.28rem;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    ul.info-list {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+
+    ul.info-list li {
+      margin-bottom: 8px;
+    }
+
+    .privacy-note {
+      background: var(--navy-light);
+      border-left: 4px solid var(--navy);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      font-size: 19px;
+      padding: 14px 16px;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.16);
+    }
+
+    .error-msg {
+      color: var(--ng-text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 1.4em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .progress-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--navy);
+      transition: width 0.2s ease;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .q-lesson {
+      display: inline-block;
+      background: var(--navy-light);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 14px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .choice-label:hover {
+      border-color: var(--navy);
+      background: #f8fafc;
+    }
+
+    .choice-label.selected {
+      border-color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    .choice-label input[type="radio"] {
+      margin-top: 5px;
+      width: 19px;
+      height: 19px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .result-banner {
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .result-banner.pass {
+      background: var(--ok-bg);
+      border: 2px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .result-banner.fail {
+      background: var(--ng-bg);
+      border: 2px solid var(--ng-border);
+      color: var(--ng-text);
+    }
+
+    .result-score {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .cert-preview-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    #cert-canvas {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left-width: 6px;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-left-color: var(--ok-border);
+    }
+
+    .review-item.wrong {
+      border-left-color: var(--ng-border);
+    }
+
+    .review-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .review-badge.correct {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .review-badge.wrong {
+      background: var(--ng-bg);
+      color: var(--ng-text);
+      border: 1px solid var(--ng-border);
+    }
+
+    .review-meta {
+      margin: 10px 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .review-explain {
+      margin: 6px 0 0;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    footer {
+      max-width: 840px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      header h1 { font-size: 1.25rem; }
+      .card { padding: 18px; }
+      .action-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="header-title">「FXをやる資格」認定講座 修了試験</h1>
+    <p>全12回カリキュラム対応・受講料無料・合格者へPDF修了証を即時発行（2026年12月基準）</p>
+  </header>
+
+  <main>
+    <!-- 開始画面 -->
+    <section id="screen-start" class="card">
+      <h2>修了試験のご案内</h2>
+      <ul class="info-list">
+        <li><strong>出題形式</strong>：全12回の講義範囲（24問プール）から<strong>ランダム20問</strong>（4択式）を出題します。</li>
+        <li><strong>合格基準</strong>：<strong>20問中16問以上（正答率80%以上）</strong>で合格となります。</li>
+        <li><strong>受験回数</strong>：何度でも無料で再挑戦できます。毎回問題順と選択肢順がシャッフルされます。</li>
+        <li><strong>合格特典</strong>：合格すると、証明番号（<code>FXQ-...</code>）入りの<strong>公式PDF修了証（A4横）・PNG画像</strong>をその場で発行できます。</li>
+      </ul>
+
+      <div class="privacy-note">
+        <strong>プライバシー保護：</strong>入力されたお名前や回答データはすべてお使いのブラウザ内のみで処理され、外部サーバーへ送信・保存されることは一切ありません。
+      </div>
+
+      <label for="candidate-name" class="field-label">修了証に記載するお名前（本名または活動名）</label>
+      <input type="text" id="candidate-name" maxlength="40" placeholder="例：山田 太郎" autocomplete="name">
+      <div id="name-error" class="error-msg" aria-live="polite"></div>
+
+      <button type="button" id="start-btn" class="btn btn-primary btn-block">試験を開始する（全20問）</button>
+    </section>
+
+    <!-- 受験画面 -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-bar-wrap">
+        <div class="progress-row">
+          <span id="progress-text">回答済み：0 / 20問</span>
+          <span id="candidate-badge"></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="card">
+        <button type="button" id="submit-btn" class="btn btn-primary btn-block" disabled>
+          全20問に回答すると採点できます
+        </button>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="hidden">
+      <div id="result-banner" class="result-banner"></div>
+
+      <div id="cert-section" class="card hidden">
+        <h2>公式 修了証の発行</h2>
+        <p>おめでとうございます！以下のボタンから高解像度PDF（A4横）またはPNG画像を保存できます。</p>
+        <div class="cert-preview-wrap">
+          <canvas id="cert-canvas" width="2000" height="1414"></canvas>
+        </div>
+        <div class="action-row">
+          <button type="button" id="download-pdf-btn" class="btn btn-primary">PDF修了証をダウンロード</button>
+          <button type="button" id="open-pdf-btn" class="btn btn-gold">PDFを新しいタブで開く</button>
+          <button type="button" id="download-png-btn" class="btn btn-secondary">PNG画像で保存</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>全20問の解答と解説</h2>
+        <div id="review-container"></div>
+        <button type="button" id="retry-btn" class="btn btn-secondary btn-block">問題をシャッフルしてもう一度受験する</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ※本講座は民間の金融リテラシー認定講座です。金融商品取引業および投資助言・代理業ではなく、特定業者の推奨や個別売買の助言、利益保証を行うものではありません。実際の取引・税務判断は金融庁・国税庁等の最新情報をご確認ください（2026年12月基準）。
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        lesson: '第1回',
+        q: '日本の店頭FXの構造について、正しい記述はどれか。',
+        choices: [
+          '顧客とFX会社が直接向き合う相対取引であり、会社は社内相殺（マリー）やカバー取引でリスクを管理している',
+          '国内店頭FXはすべて証券取引所の板取引を介して約定する仕組みである',
+          '現物外貨を毎回受け渡す取引であり、差金決済ではない',
+          '顧客の利益が出た場合、必ず取引所が損失補填する'
+        ],
+        answerIndex: 0,
+        explain: '国内店頭FXは取引所を通さない相対取引であり、業者はマリー（社内相殺）や銀行等のカバー先とのカバー取引でヘッジを行います。'
+      },
+      {
+        lesson: '第1回',
+        q: '欧州ESMAや英国FCA、豪州ASICなど各国の金融規制当局が実際の口座データから算出した個人投資家の損失率と、国内アンケート（約6割利益）のギャップを説明する要因として最も適切なものはどれか。',
+        choices: [
+          'すでに大損して市場から退場した敗者がアンケート母集団から抜ける「生存者バイアス」などが働くため',
+          '日本の個人投資家は欧米の投資家より取引回数が極端に多いから',
+          '日本の店頭FXにはスプレッドコストが一切存在しないから',
+          '規制当局のデータはプロップファームの口座のみを集計しているから'
+        ],
+        answerIndex: 0,
+        explain: '規制当局の口座全数データでは約68〜89%が損失を計上しています。アンケートで利益割合が高く見える主因は、退場者が抜け落ちる生存者バイアスや自己申告の記憶バイアスにあります。'
+      },
+      {
+        lesson: '第1回',
+        q: '行動ファイナンスの「プロスペクト理論」と「ディスポジション効果」の説明として正しいものはどれか。',
+        choices: [
+          '人間は損失の痛みを同額の利益の喜びより約2.25倍強く感じるため、含み益を早く利確し含み損を先送りしやすい',
+          '人間は利益の喜びを損失の痛みより2倍強く感じるため、含み損を即座に損切りしやすい',
+          '経験を積むほど自動的に損切りできるようになり、注文の仕組み化は不要である',
+          '損失を確定させることで過信が生まれ、取引量がゼロになる現象である'
+        ],
+        answerIndex: 0,
+        explain: '損失回避係数 λ＝2.25 が示すとおり損失の痛みは大きく、利益はすぐ確定し損失は「戻るまで待つ」と塩漬けにするディスポジション効果が起きます（FFAJ損失理由1位は損切りできず56.5%）。'
+      },
+      {
+        lesson: '第2回',
+        q: '米ドル/円＝161.20円、1万通貨（想定元本161.2万円）を口座資金50万円で保有しているとき、「実効レバレッジ」はおよそ何倍か。',
+        choices: [
+          '約3.2倍（3.22倍）',
+          '25.0倍',
+          '約16.1倍',
+          '約0.32倍'
+        ],
+        answerIndex: 0,
+        explain: '実効レバレッジ ＝ 想定元本（161.2万円）÷ 有効証拠金（50万円）＝ 3.224倍です。口座の最大倍率25倍と実効レバレッジを混同しないことが重要です。'
+      },
+      {
+        lesson: '第2回',
+        q: '利確3pips・損切り3pips（理論勝率50%で損益分岐）の超短期トレードに、往復0.8pipsの取引コスト（スプレッド＋スリッページ）がかかると、損益分岐に必要な勝率はおよそ何%へ悪化するか。',
+        choices: [
+          '約63.3%',
+          '約50.8%',
+          '約52.0%',
+          '約45.0%'
+        ],
+        answerIndex: 0,
+        explain: '実質利益は 3 - 0.8 = 2.2pips、実質損失は 3 + 0.8 = 3.8pips となるため、必要勝率は 3.8 ÷ (2.2 + 3.8) = 63.3% まで跳ね上がります。'
+      },
+      {
+        lesson: '第3回',
+        q: '運用資金が100万円から20万円（ドローダウン80%）まで減ってしまった場合、元の100万円を回復するには残りの20万円に対して何%の利益率が必要か。',
+        choices: [
+          '+400%（資金を5倍にする運用）',
+          '+80%',
+          '+100%',
+          '+180%'
+        ],
+        answerIndex: 0,
+        explain: '回復必要利益率 ＝ d / (1 - d) ＝ 0.8 / 0.2 ＝ 4.00（+400%）です。50%損失で+100%、80%損失で+400%と非対称に跳ね上がります。'
+      },
+      {
+        lesson: '第3回',
+        q: '勝率40%・リスクリワード比2.0（期待値+0.20R）の優れた手法でも、1回のトレードで口座資金の10%をリスクに晒した場合のバルサラの破産確率はどうなるか。',
+        choices: [
+          '約14.23%と無視できない破産リスクが残り、1回リスクを2%へ下げると約0.01%に消失する',
+          '期待値がプラスなので、1回リスクを10%にしても破産確率は0%である',
+          '1回リスクを2%に下げても破産確率は50%以上残る',
+          '勝率が50%未満の手法はリスク率に関係なく必ず破産確率100%になる'
+        ],
+        answerIndex: 0,
+        explain: '期待値プラスの手法であっても1回リスク10%では連敗時に破産確率約14.23%に達します。2%ルールへ抑えることで約0.01%に抑え込めます。'
+      },
+      {
+        lesson: '第3回',
+        q: '口座資金30万円・許容リスク2%（6,000円）の2%ルールにおいて、クロス円で損切り幅を50pips（例：ATRの2倍）に設定した場合、適正取引数量は何通貨か。',
+        choices: [
+          '12,000通貨',
+          '30,000通貨',
+          '6,000通貨',
+          '60,000通貨'
+        ],
+        answerIndex: 0,
+        explain: 'クロス円は1pip＝0.01円のため、6,000円 ÷ (50pips × 0.01円) ＝ 12,000通貨となります。'
+      },
+      {
+        lesson: '第4回',
+        q: '外国為替市場の時間帯とスワップ・イベントリスクに関する記述として正しいものはどれか。',
+        choices: [
+          '早朝5〜8時（オセアニア極薄帯）はスプレッドが急拡大しやすいため原則回避し、水曜持ち越しはT+2決済によりスワップが3日分付く',
+          '早朝5〜8時は1日で最も流動性が高く、スプレッドが一番狭い時間帯である',
+          '重要経済指標の発表直前はスプレッドが固定され、逆指値は必ず指定価格で滑らず約定する',
+          'キャリートレードは価格変動が正規分布に従うため、急落リスクは存在しない'
+        ],
+        answerIndex: 0,
+        explain: '早朝5〜8時は極薄商いのため回避推奨です。またT+2決済により水曜持ち越し（木曜早朝）はスワップ3倍デーとなり、指標直前はスプレッド拡大とスリッページが急増します。'
+      },
+      {
+        lesson: '第4回',
+        q: '2026年12月時点の主要中央銀行の政策金利環境について、正しい組み合わせはどれか。',
+        choices: [
+          '米国FRB 4.00〜4.25%、日本銀行 1.25%、欧州ECB 2.65%（いずれも2026年に利上げ局面）',
+          '日本銀行はマイナス金利（-0.1%）を維持し、FRBはゼロ金利である',
+          '各国の中央銀行の政策金利は一度決まると10年間固定されるため、スワップが逆転することはない',
+          'ECBのみがマイナス金利を採用している'
+        ],
+        answerIndex: 0,
+        explain: '2026年12月確認時点で、FRBは4.00〜4.25%（12月9日利上げ）、日銀は1.25%（6月1.00%→9月1.25%）、ECBは2.65%（9月10日利上げ）です。'
+      },
+      {
+        lesson: '第5回',
+        q: 'ダウ理論およびグランビルの法則の実務上の解釈として正しいものはどれか。',
+        choices: [
+          'ダウ理論の転換判定ではヒゲの瞬間抜けによるダマシを避けるためローソク足実体（終値）確定を重視し、グランビルは乖離逆張り（買い④・売り⑧）の踏み上げに注意する',
+          'ダウ理論ではヒゲが1ティックでも抜けたら必ずその瞬間に成行でドテンする',
+          'グランビルの買い④（大幅下方乖離の逆張り）は最も安全で損切りは不要である',
+          'エリオット波動理論では第3波が第1・3・5波の中で最も短くなるのが原則である'
+        ],
+        answerIndex: 0,
+        explain: 'ダウ理論は押し安値・戻り高値の実体ブレイク判定が一般的で、グランビルの買い④・売り⑧は強いトレンドに逆らうと大損するため明確な損切りが必須です。'
+      },
+      {
+        lesson: '第5回',
+        q: '一目均衡表の「三大理論」に含まれないものはどれか。また、上昇N波動（起点A=140円、高値B=150円、押し目C=146円）におけるV計算値はいくらか。',
+        choices: [
+          '「出来高分布論」は含まれない（三大理論は時間論・波動論・値幅観測論）。V計算値は154円',
+          '「時間論」は含まれない。V計算値は156円',
+          '「波動論」は含まれない。V計算値は160円',
+          '「値幅観測論」は含まれない。V計算値は152円'
+        ],
+        answerIndex: 0,
+        explain: '一目均衡表の三大理論は「時間論・波動論・値幅観測論」です。V計算値は B + (B - C) = 150 + (150 - 146) = 154円です。'
+      },
+      {
+        lesson: '第6回',
+        q: 'ワイコフ理論・SMC（スマートマネーコンセプト）・AMTに関する実務上の注意点として正しいものはどれか。',
+        choices: [
+          'FXには統一された板情報がないため大口行動はチャート形状からの推測に留まり、FVGも3本目の足が確定するまで認識できない（先読み注意）',
+          'FXには全市場共通の板情報があるため、SMCのオーダーブロックで100%大口注文の金額を正確に知ることができる',
+          'ワイコフ理論のスプリングとは、レンジ上限を突破したあとにそのまま急騰を続ける現象である',
+          'AMTではPOC（最も取引集中した価格）の外側が常に平均回帰ゾーンとなる'
+        ],
+        answerIndex: 0,
+        explain: '分散型OTC市場のFXには株式のような統一板情報がないため推測に留まる点、FVGは3本目確定後でないと認識できない点に注意が必要です。'
+      },
+      {
+        lesson: '第6回',
+        q: 'W・D・ギャンの「28のルール」および牛田権三郎『三猿金泉秘録』の現代FXへの活かし方として最も適切なものはどれか。',
+        choices: [
+          'ギャンの1回損失上限（現代では1〜2%へ調整）・SL固定・ナンピン禁止と、三猿の「見ざる聞かざる言わざる」による大衆心理遮断を守りの規律とする',
+          '古典に従い、現代のFXでも1回の損失は必ず資金の10%（1/10）まで大きく張るべきである',
+          '含み損が膨らんだら平均取得単価を下げるために全力でナンピンすべきである',
+          '自分の相場観はSNSにすべて公開して他人の意見でポジションを頻繁に変えるべきである'
+        ],
+        answerIndex: 0,
+        explain: '古典の1/10ルールは現代のレバレッジ環境では1〜2%へ縮小調整し、SL固定・ナンピン禁止・SNS煽り遮断を機械的に守ることが肝要です。'
+      },
+      {
+        lesson: '第7回',
+        q: 'テクニカル指標の数理的挙動と「多重共線性」に関する記述として正しいものはどれか。',
+        choices: [
+          '同じ期間のストキャスティクス%KとWilliams%Rは恒等式で情報が100%重複するため、トレンド・ボラティリティ等の異なる次元から各1種を選ぶべきである',
+          'オシレーター（RSI・Stoch・CCI・%R）を4つ同時に並べて一致すれば、独立した4つの証拠になる',
+          '強いトレンド相場ではRSI(14)は50付近に留まり続けるため、70超えは必ず反転のサインである',
+          '為替リターンは完全な正規分布に従うため、ボリンジャーバンド±2σで95.4%以上確実に反転する'
+        ],
+        answerIndex: 0,
+        explain: '同系統指標の重ねがけは多重共線性の罠です。強トレンド中はRSI70超に80%の期間張り付くこともあり、また為替は尖度の高いファットテール分布のため4σ超も正規分布より43〜70倍頻発します。'
+      },
+      {
+        lesson: '第7回',
+        q: 'バックテストとウォークフォワード分析（WFA）における重大な誤り（過学習・先読み）の例はどれか。',
+        choices: [
+          '未来の数本確定後に過去の高安値を描くZigZag等のリペイント指標を使ったり、未知期間（OOS）の結果を見て何度もルールを微調整し直すこと',
+          '訓練期間（IS）70〜80%で確定したルールを凍結し、直後の未知期間（OOS）20〜30%で1回だけ検証すること',
+          'スプレッドやスリッページを控除し、同一足内で利確・損切り両方に触れた場合は損切り先着と仮定すること',
+          '周辺パラメータでも安定して機能する平坦領域（高原）が存在するか確認すること'
+        ],
+        answerIndex: 0,
+        explain: 'リペイント指標の使用や、OOS結果を見た後の再調整は検証結果を偽造する原因になります。'
+      },
+      {
+        lesson: '第8回',
+        q: '適応的市場仮説（AMH）および為替市場のマイクロストラクチャー研究が示す事実として正しいものはどれか。',
+        choices: [
+          '電子化・HFTの普及により先進国通貨の日次単純テクニカルルールの優位性は大きく減衰しており、個人フローは世界全体の約2.5%に過ぎない',
+          '1970年代の移動平均クロスルールは、2020年代の先進国通貨でもまったく減衰せず同じ利益を出し続けている',
+          '個人投資家の取引高は世界FX市場（1日9.51兆ドル）の約80%を占めている',
+          'マクロ金利差モデルだけで、1年以内の為替変動の90%以上をランダムウォークより正確に予測できる'
+        ],
+        answerIndex: 0,
+        explain: 'BIS 2025年サーベイ（1日9.51兆ドル）で個人主導は約2.5%。Hsu et al.(2016)等が示すとおり先進国通貨での古典エッジは減衰しています。'
+      },
+      {
+        lesson: '第8回',
+        q: 'Carol Osler（2003, 2005）の注文データ分析に基づく「ラウンドナンバー（キリの良い価格）」の特徴として正しいものはどれか。',
+        choices: [
+          '利確注文はキリの良い価格の水準上に集中しやすく、損切り注文はわずかに外側に集中するため突破時に価格カスケード（加速）が起きやすい',
+          '損切り注文はキリの良い価格のちょうど内側に集中するため、突破しても相場は必ず止まる',
+          'キリの良い価格にはいっさい注文が存在しない',
+          '利確注文は必ず成行でのみ発注される'
+        ],
+        answerIndex: 0,
+        explain: '水準上のTP集中が反発を生み、外側にあるSL集中が突破時の連鎖決済（価格カスケード）を生むと報告されています。'
+      },
+      {
+        lesson: '第9回',
+        q: '国内FX業者の顧客保護制度および「ゼロカット」に関する法的説明として正しいものはどれか。',
+        choices: [
+          '国内業者は全額信託保全と自己資本規制比率120%以上が義務だが、金商法39条（損失補填禁止）等によりゼロカットは提供できず、急変時は追証が発生し得る',
+          '国内登録業者はすべてゼロカットシステムを採用しており、口座残高がマイナスになっても必ず0円に戻る',
+          '信託保全は業者が破綻したときだけでなく、相場予想を外したトレードの損失も全額補填してくれる',
+          '自己資本規制比率は50%以上を維持すれば法令上問題ない'
+        ],
+        answerIndex: 0,
+        explain: '信託保全は業者破綻時の返還制度であり相場損失の保証ではありません。また金商法39条・内閣府令117条により国内FXにゼロカットはなく、急変時は未収金（追証）が生じ得ます。'
+      },
+      {
+        lesson: '第9回',
+        q: '海外FX（国内未登録業者）と2026年の日本の法規制強化に関する記述として正しいものはどれか。',
+        choices: [
+          '2026年8月施行の改正金商法で無登録営業の法定刑が10年以下／1,000万円以下（法人7億円以下）へ強化され、同年6月施行の改正資金決済法でクロスボーダー収納代行も規制対象となった',
+          '海外FX口座を個人が利用することはもちろん、他人にIB報酬目当てで勧誘したり口座を貸与することもすべて完全に合法である',
+          'オフショア海外法人のゼロカットは日本の金融庁が法律で支払いを保証している',
+          '海外FXの利益は日本の銀行に出金しなければ課税対象にならない'
+        ],
+        answerIndex: 0,
+        explain: '自己取引自体に罰則はありませんが、IB紹介・無登録売買指示/EA有償・口座貸与・無申告は違法リスクがあり、2026年は無登録営業と収納代行への規制が大幅に強化されました。'
+      },
+      {
+        lesson: '第10回',
+        q: '国内FX（登録業者）の税制および「3年間の繰越控除」について正しいものはどれか。',
+        choices: [
+          '一律20.315%の申告分離課税で、国内CFDや日経225先物等と損益通算でき、3年繰越控除には損失年以降（取引ゼロの年も含む）の毎年の連続確定申告が必須',
+          '国内FXの損失は、上場株式の譲渡益や暗号資産の利益と自由に損益通算できる',
+          '3年繰越控除は損失を出した年だけ確定申告すれば、翌年取引しなければ申告しなくてよい',
+          '海外FXも国内FXと同じ一律20.315%の申告分離課税と3年繰越控除が適用される'
+        ],
+        answerIndex: 0,
+        explain: '国内FXは先物取引に係る雑所得等（20.315%）で、株式・暗号資産・海外FXとは通算不可。繰越控除は取引ゼロの年も連続申告が厳格要件です。'
+      },
+      {
+        lesson: '第10回',
+        q: '給与所得のない専業主婦（主夫）や学生が、2026年（令和8年分）に国内FXで80万円の所得（他に所得なし）を得た場合の正しい判断はどれか。',
+        choices: [
+          '所得税の基礎控除104万円以下でも、住民税（基礎控除43万円）の申告が必要であり、さらに合計所得62万円を超えるため税法上の扶養から外れる',
+          '所得税の基礎控除104万円以下なので、住民税の申告も家族の扶養への影響も一切ない',
+          '国内FXは申告分離課税なので合計所得金額には一切算入されない',
+          '会社員でなくても年20万円ルールが適用され、80万円から20万円を引いた60万円で判定する'
+        ],
+        answerIndex: 0,
+        explain: '2026年分は非給与所得者の所得税基礎控除が最大104万円になった一方、住民税基礎控除は43万円のまま据置、税法上の扶養要件は合計所得62万円以下であるため注意が不可欠です。'
+      },
+      {
+        lesson: '第11回',
+        q: '2025〜2026年に急増しているSNS型投資詐欺や悪質自動売買トラブルの特徴・対策として正しいものはどれか。',
+        choices: [
+          'LINE誘導後に偽アプリで架空利益を見せ、出金時に税金・手数料の先払いを要求したり暗号資産・金地金で交付させる手口が多発しており、相談先は188・#9110・金融庁（0570-050588）などである',
+          '警察庁の2026年上半期データではSNS型投資詐欺の被害はすべて60歳以上のみで20〜50代の認知はない',
+          '被害に遭った場合はまずネット広告の「着手金無料の詐欺被害回収代行業者」へすぐ送金するのが最も安全',
+          '金融庁の登録業者一覧や警告リストに載っていない業者でも、Instagram広告に出ていれば安全である'
+        ],
+        answerIndex: 0,
+        explain: '2026年上半期だけで被害797.9億円・認知の約6割は20〜50代です。出金前の別送金や暗号資産交付、借金強要EAは典型手口であり、188・#9110・金融庁等の公的窓口へ相談してください。'
+      },
+      {
+        lesson: '第12回',
+        q: '「FXをやる資格」認定講座が推奨する実取引前のルール統合として、最も適切な組み合わせはどれか。',
+        choices: [
+          '金融庁登録の国内業者＋余剰資金で実効レバ3〜5倍以下＋直交する少数の指標＋2%ルールとIFO注文＋取引記録・税務管理',
+          '海外高レバレッジ業者＋生活防衛資金の全額投入＋オシレーター5個同時表示＋損切りなしの手動決済',
+          'SNSの売買指示LINEグループ＋月末一括成行トレード＋毎年の確定申告を利益が出た年だけ行う',
+          '早朝5〜8時のオセアニア時間に2pips狙いの超短期スキャルピングを月500回繰り返す'
+        ],
+        answerIndex: 0,
+        explain: '国内登録業者の保護のもと、低実効レバレッジ・直交化・2%ルール＆IFO・記録・2026年税務管理を組み合わせることが生存と合理的判断の基本です。'
+      }
+    ];
+
+    const EXAM_SIZE = 20;
+    const PASS_SCORE = 16;
+
+    const state = {
+      name: '',
+      items: [],
+      answers: {},
+      pdfBlob: null
+    };
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateCertId(year) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let suffix = '';
+      for (let i = 0; i < 6; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `FXQ-${year}-${suffix}`;
+    }
+
+    function formatJapaneseDate(date) {
+      return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+    }
+
+    function showScreen(screenId) {
+      ['screen-start', 'screen-quiz', 'screen-result'].forEach((id) => {
+        $(id).classList.toggle('hidden', id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectBalancedQuestions() {
+      // 第1〜12回の各2問から、まず各回最低1問（12問）を選び、残り8問をプールからランダム抽出
+      const byLesson = {};
+      QUESTIONS.forEach((qObj, idx) => {
+        if (!byLesson[qObj.lesson]) byLesson[qObj.lesson] = [];
+        byLesson[qObj.lesson].push({ qObj, idx });
+      });
+
+      const pickedIndices = new Set();
+      const chosen = [];
+      Object.keys(byLesson).forEach((lesson) => {
+        const list = shuffleArray(byLesson[lesson]);
+        chosen.push(list[0].qObj);
+        pickedIndices.add(list[0].idx);
+      });
+
+      const remaining = shuffleArray(
+        QUESTIONS.map((qObj, idx) => ({ qObj, idx })).filter((item) => !pickedIndices.has(item.idx))
+      );
+      while (chosen.length < EXAM_SIZE && remaining.length > 0) {
+        chosen.push(remaining.pop().qObj);
+      }
+      return shuffleArray(chosen);
+    }
+
+    function prepareQuiz() {
+      const selected = selectBalancedQuestions();
+      state.items = selected.map((qObj) => {
+        const mapped = qObj.choices.map((text, idx) => ({
+          text,
+          isCorrect: idx === qObj.answerIndex
+        }));
+        return {
+          qObj,
+          choices: shuffleArray(mapped)
+        };
+      });
+      state.answers = {};
+      state.pdfBlob = null;
+    }
+
+    function renderQuiz() {
+      const container = $('questions-container');
+      container.innerHTML = '';
+
+      state.items.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'q-num';
+        numBadge.textContent = `第${qIndex + 1}問 / ${EXAM_SIZE}`;
+
+        const lessonBadge = document.createElement('span');
+        lessonBadge.className = 'q-lesson';
+        lessonBadge.textContent = item.qObj.lesson;
+
+        header.appendChild(numBadge);
+        header.appendChild(lessonBadge);
+        card.appendChild(header);
+
+        const qText = document.createElement('p');
+        qText.className = 'q-text';
+        qText.textContent = item.qObj.q;
+        card.appendChild(qText);
+
+        const choicesDiv = document.createElement('div');
+        choicesDiv.className = 'choices';
+
+        item.choices.forEach((choice, cIndex) => {
+          const label = document.createElement('label');
+          label.className = 'choice-label';
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `q-${qIndex}`;
+          radio.value = String(cIndex);
+          radio.addEventListener('change', () => {
+            state.answers[qIndex] = cIndex;
+            choicesDiv.querySelectorAll('.choice-label').forEach((el) => el.classList.remove('selected'));
+            label.classList.add('selected');
+            updateProgress();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = choice.text;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          choicesDiv.appendChild(label);
+        });
+
+        card.appendChild(choicesDiv);
+        container.appendChild(card);
+      });
+
+      $('candidate-badge').textContent = `受験者：${state.name}`;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      $('progress-text').textContent = `回答済み：${answeredCount} / ${EXAM_SIZE}問`;
+      $('progress-fill').style.width = `${Math.round((answeredCount / EXAM_SIZE) * 100)}%`;
+
+      const submitBtn = $('submit-btn');
+      if (answeredCount === EXAM_SIZE) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '採点して結果を見る';
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.textContent = `全20問に回答すると採点できます（残り${EXAM_SIZE - answeredCount}問）`;
+      }
+    }
+
+    function wrapTextChars(ctx, text, maxWidth) {
+      const lines = [];
+      let line = '';
+      for (const ch of text) {
+        const testLine = line + ch;
+        if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function drawCertificate(score, passedDate, certId) {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const canvas = $('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const serifFont = "'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif";
+
+      // 白地
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // 内側生成り背景
+      ctx.fillStyle = '#fcfbf7';
+      ctx.fillRect(60, 60, W - 120, H - 120);
+
+      // 紺の外枠
+      ctx.strokeStyle = '#13294b';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
+
+      // 金の内枠
+      ctx.strokeStyle = '#b08432';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(82, 82, W - 164, H - 164);
+
+      // 四隅の装飾
+      const cornerLen = 46;
+      const corners = [
+        [98, 98, 1, 1],
+        [W - 98, 98, -1, 1],
+        [98, H - 98, 1, -1],
+        [W - 98, H - 98, -1, -1]
+      ];
+      ctx.strokeStyle = '#b08432';
+      ctx.lineWidth = 4;
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * cornerLen);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * cornerLen, cy);
+        ctx.stroke();
+      });
+
+      // 右上：証明番号
+      ctx.fillStyle = '#334155';
+      ctx.font = `600 28px ${serifFont}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`証明番号 ${certId}`, W - 140, 165);
+
+      // タイトル
+      ctx.fillStyle = '#13294b';
+      ctx.font = `700 104px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('修　了　証', W / 2, 290);
+
+      // タイトル下の金線
+      ctx.strokeStyle = '#b08432';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 270, 326);
+      ctx.lineTo(W / 2 + 270, 326);
+      ctx.stroke();
+
+      // サブタイトル
+      ctx.fillStyle = '#8c6620';
+      ctx.font = `700 40px ${serifFont}`;
+      ctx.fillText('「FXをやる資格」認定講座', W / 2, 396);
+
+      // 氏名
+      const displayName = `${state.name}　殿`;
+      let nameFontSize = 68;
+      ctx.fillStyle = '#111827';
+      ctx.font = `700 ${nameFontSize}px ${serifFont}`;
+      while (ctx.measureText(displayName).width > W - 360 && nameFontSize > 36) {
+        nameFontSize -= 2;
+        ctx.font = `700 ${nameFontSize}px ${serifFont}`;
+      }
+      ctx.fillText(displayName, W / 2, 535);
+
+      // 氏名下の細線
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 420, 565);
+      ctx.lineTo(W / 2 + 420, 565);
+      ctx.stroke();
+
+      // 認定本文
+      const bodyText = 'あなたは「FXをやる資格」認定講座の全12回のカリキュラムを修了し、統計的現実・資金管理の数学・相場理論・国内保護制度および2026年最新規制・税制・防犯に関する修了試験に合格したことを証明します。';
+      ctx.fillStyle = '#1f2937';
+      ctx.font = `500 33px ${serifFont}`;
+      const lines = wrapTextChars(ctx, bodyText, W - 360);
+      let bodyY = 645;
+      lines.forEach((line) => {
+        ctx.fillText(line, W / 2, bodyY);
+        bodyY += 54;
+      });
+
+      // 得点
+      const pct = Math.round((score / EXAM_SIZE) * 100);
+      ctx.fillStyle = '#13294b';
+      ctx.font = `700 32px ${serifFont}`;
+      ctx.fillText(`修了試験成績：${EXAM_SIZE}問中 ${score}問正解（正答率 ${pct}%）`, W / 2, bodyY + 42);
+
+      // 左下：発行日
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#334155';
+      ctx.font = `600 30px ${serifFont}`;
+      ctx.fillText(`発行日：${formatJapaneseDate(passedDate)}`, 150, 1140);
+
+      // 右下：発行者＋角印風デザイン
+      const sealX = W - 245;
+      const sealY = 1090;
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(sealX, sealY, 94, 94);
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = `700 22px ${serifFont}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('FX資格', sealX + 47, sealY + 42);
+      ctx.fillText('認定印', sealX + 47, sealY + 74);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#13294b';
+      ctx.font = `700 34px ${serifFont}`;
+      ctx.fillText('「FXをやる資格」認定講座 運営事務局', W - 280, 1148);
+
+      // 下部免責注記
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = `500 21px ${serifFont}`;
+      ctx.fillText('※本証は民間のリテラシー認定講座の修了を証明するものであり、金融商品取引業・投資助言業の資格や運用成績を保証するものではありません。', W / 2, 1295);
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function buildPdfFromJpeg(jpegBytes, imgW, imgH) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+      const offsets = [0];
+
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteOffset += u8.length;
+      }
+
+      function pushStr(str) {
+        pushBytes(enc.encode(str));
+      }
+
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets.push(byteOffset);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets.push(byteOffset);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      offsets.push(byteOffset);
+      pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n');
+
+      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+      const contentBytes = enc.encode(contentStream);
+      offsets.push(byteOffset);
+      pushStr(`4 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      offsets.push(byteOffset);
+      pushStr(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      const xrefOffset = byteOffset;
+      pushStr('xref\n0 6\n');
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        const offStr = String(offsets[i]).padStart(10, '0');
+        pushStr(`${offStr} 00000 n \n`);
+      }
+
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function getPdfBlob() {
+      if (state.pdfBlob) {
+        return state.pdfBlob;
+      }
+      const canvas = $('cert-canvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const base64 = dataUrl.split(',')[1];
+      const jpegBytes = base64ToUint8Array(base64);
+      state.pdfBlob = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
+      return state.pdfBlob;
+    }
+
+    async function gradeQuiz() {
+      let score = 0;
+      const reviewContainer = $('review-container');
+      reviewContainer.innerHTML = '';
+
+      state.items.forEach((item, qIndex) => {
+        const chosenIdx = state.answers[qIndex];
+        const chosenChoice = item.choices[chosenIdx];
+        const correctChoice = item.choices.find((c) => c.isCorrect);
+        const isCorrect = Boolean(chosenChoice && chosenChoice.isCorrect);
+        if (isCorrect) score += 1;
+
+        const review = document.createElement('div');
+        review.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+
+        const head = document.createElement('div');
+        const badge = document.createElement('span');
+        badge.className = `review-badge ${isCorrect ? 'correct' : 'wrong'}`;
+        badge.textContent = isCorrect ? '正解' : '不正解';
+        head.appendChild(badge);
+
+        const qTitle = document.createElement('strong');
+        qTitle.textContent = `第${qIndex + 1}問（${item.qObj.lesson}）：${item.qObj.q}`;
+        head.appendChild(qTitle);
+        review.appendChild(head);
+
+        const meta = document.createElement('div');
+        meta.className = 'review-meta';
+        const yourP = document.createElement('div');
+        yourP.textContent = `あなたの回答：${chosenChoice ? chosenChoice.text : '未回答'}`;
+        meta.appendChild(yourP);
+        if (!isCorrect && correctChoice) {
+          const ansP = document.createElement('div');
+          ansP.style.fontWeight = '700';
+          ansP.style.color = '#065f46';
+          ansP.textContent = `正解：${correctChoice.text}`;
+          meta.appendChild(ansP);
+        }
+        review.appendChild(meta);
+
+        const explain = document.createElement('div');
+        explain.className = 'review-explain';
+        explain.textContent = `解説：${item.qObj.explain}`;
+        review.appendChild(explain);
+
+        reviewContainer.appendChild(review);
+      });
+
+      const pct = Math.round((score / EXAM_SIZE) * 100);
+      const passed = score >= PASS_SCORE;
+      const banner = $('result-banner');
+      banner.className = `result-banner ${passed ? 'pass' : 'fail'}`;
+      banner.innerHTML = '';
+
+      const title = document.createElement('h2');
+      title.style.border = 'none';
+      title.style.padding = '0';
+      title.style.color = 'inherit';
+      title.textContent = passed ? '合格おめでとうございます！' : 'あと一歩です！再挑戦しましょう';
+      banner.appendChild(title);
+
+      const scoreDiv = document.createElement('div');
+      scoreDiv.className = 'result-score';
+      scoreDiv.textContent = `${EXAM_SIZE}問中 ${score}問正解（${pct}%）`;
+      banner.appendChild(scoreDiv);
+
+      const msg = document.createElement('p');
+      msg.style.margin = '0';
+      msg.textContent = passed
+        ? `合格基準（${PASS_SCORE}問以上・80%）を満たしました。下の公式修了証を保存できます。`
+        : `合格基準は${PASS_SCORE}問以上（80%）です。下の解説を確認し、もう一度挑戦してください。`;
+      banner.appendChild(msg);
+
+      if (passed) {
+        const now = new Date();
+        const certId = generateCertId(now.getFullYear());
+        $('cert-section').classList.remove('hidden');
+        await drawCertificate(score, now, certId);
+      } else {
+        $('cert-section').classList.add('hidden');
+      }
+
+      showScreen('screen-result');
+    }
+
+    $('start-btn').addEventListener('click', () => {
+      const rawName = $('candidate-name').value.trim();
+      if (!rawName) {
+        $('name-error').textContent = '修了証に記載するお名前を入力してください。';
+        $('candidate-name').focus();
+        return;
+      }
+      $('name-error').textContent = '';
+      state.name = rawName;
+      prepareQuiz();
+      renderQuiz();
+      showScreen('screen-quiz');
+    });
+
+    $('submit-btn').addEventListener('click', () => {
+      gradeQuiz();
+    });
+
+    $('download-pdf-btn').addEventListener('click', () => {
+      const blob = getPdfBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fx-shikaku-certificate-${Date.now()}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
+
+    $('open-pdf-btn').addEventListener('click', () => {
+      const blob = getPdfBlob();
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank', 'noopener');
+    });
+
+    $('download-png-btn').addEventListener('click', () => {
+      const canvas = $('cert-canvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `fx-shikaku-certificate-${Date.now()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    $('retry-btn').addEventListener('click', () => {
+      prepareQuiz();
+      renderQuiz();
+      showScreen('screen-quiz');
+    });
+  </script>
+</body>
+</html>
